@@ -1,0 +1,22 @@
+{
+  "export_file_path": "<local_build_path>",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "T2QuantumExt.FindAllRelCostBridge.program_eq_frozen",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_fiber_asymptotic_rel_cost",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_johnson_asymptotic_rel_cost",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_fiber",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_rel_cost_bridge",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_lower"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

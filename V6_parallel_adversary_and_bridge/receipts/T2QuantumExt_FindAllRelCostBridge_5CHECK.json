@@ -1,0 +1,132 @@
+{
+  "schema": "t2_ext_5checker_v1",
+  "module": "T2QuantumExt.FindAllRelCostBridge",
+  "toolchain": "4.35.0",
+  "closes_audit_finding": "T2-m1 (Claude Wave 3B)",
+  "source_path": "<local_build_path>",
+  "source_sha256": "66ec1efacf87ae1c4aff82af3c0fe1090bc07aaf530991af97e064e129429242",
+  "source_lines": 161,
+  "exported_targets": [
+    "T2QuantumExt.FindAllRelCostBridge.program_eq_frozen",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_fiber_asymptotic_rel_cost",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_johnson_asymptotic_rel_cost",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_fiber",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_rel_cost_bridge",
+    "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "static_audit": {
+    "source_lines": 161,
+    "source_bytes": 9811,
+    "source_sha256": "66ec1efacf87ae1c4aff82af3c0fe1090bc07aaf530991af97e064e129429242",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 133.597,
+    "warning_or_error_lines": [],
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "T2QuantumExt.FindAllRelCostBridge.program_eq_frozen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_fiber_asymptotic_rel_cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_johnson_asymptotic_rel_cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_fiber": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_rel_cost_bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "parsed_count": 6,
+      "expected_count": 6,
+      "missing_targets": [],
+      "extra_targets": [],
+      "wrapped_decls": [
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_fiber_asymptotic_rel_cost",
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_johnson_asymptotic_rel_cost",
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_fiber",
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_rel_cost_bridge",
+        "T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_lower"
+      ],
+      "duplicate_decls": [],
+      "all_targets_accounted": true,
+      "unpermitted_axioms": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clean": true
+    },
+    "olean_sha256": "07e19e233cb9d87800d1d21f7641048b6f410eb1d1897a63093dab5cdc0ae01f",
+    "olean_bytes": 90256,
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 37.059,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 16.694,
+    "bytes": 327867811,
+    "sha256": "dcfde142471748b4e2e1b6355e530759a721c7970918ad5204a20f2f5f11bac0",
+    "stderr": ""
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 33.758,
+    "accepted": 46303,
+    "stdout": "con-leche: accepted 46303 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 20.008,
+    "accepted": 46303,
+    "stdout": "con-ron: accepted 46303 declarations (--verified)\n",
+    "stderr": ""
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 28.652,
+    "checked": 48266,
+    "axioms_printed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unpermitted": [],
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-28T14:09:14.468392+00:00"
+}

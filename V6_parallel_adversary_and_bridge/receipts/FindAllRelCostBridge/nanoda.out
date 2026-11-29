@@ -1,0 +1,187 @@
+theorem T2QuantumExt.FindAllRelCostBridge.program_eq_frozen :
+  forall {n m w : Nat}
+    (circ :
+      OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) w)) QuantumComputation.Specs.Grover.Var w
+        (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) m)) (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+  Eq (Track2Grover.Lower.program circ S)
+    (QProg.qSeq QProg.qSet
+      (OracleDynamicCircuit.compile QProg.qAssign (QuantumComputation.Specs.groverParallelMarkingOracle m S) circ)) :=
+  _
+
+theorem T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_fiber_asymptotic_rel_cost :
+  forall {m k : Nat},
+  LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) k → (forall (qubits : Nat → Nat)
+    (circ :
+      (forall (n : Nat),
+      OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) (qubits n))) QuantumComputation.Specs.Grover.Var
+        (qubits n) (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) m))) (relCost : NNRat),
+  (forall (n : Nat),
+    LE.le (OfNat.ofNat 1) n → LE.le k (HPow.hPow (OfNat.ofNat 2) n) → (forall (S :
+        Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    Membership.mem (QuantumComputation.Specs.groverTargetSets n k) S → Triple Top.top
+      (QProg.qSeq QProg.qSet
+        (OracleDynamicCircuit.compile QProg.qAssign (QuantumComputation.Specs.groverParallelMarkingOracle m S)
+          (circ n)))
+      (fun (σ : Store QuantumComputation.Specs.Grover.Var) =>
+      Operator.Observable.ofProp
+        (Eq (QuantumComputation.Specs.decodeTargets n k (σ QuantumComputation.Specs.Grover.Var.res)) S)))) →
+  Exists
+      (fun (n₀ : Nat) =>
+      forall (n : Nat),
+      GE.ge n n₀ → LE.le k (HPow.hPow (OfNat.ofNat 2) n) → QuantumComputation.Specs.AvgOracleCostBound k
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        ResourceCounting.CostModel.ofEmbeddedOracle (QuantumComputation.Specs.groverParallelMarkingOracle m S))
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        QProg.qSeq QProg.qSet
+          (OracleDynamicCircuit.compile QProg.qAssign (QuantumComputation.Specs.groverParallelMarkingOracle m S)
+            (circ n))) (HMul.hMul (NNRat.cast relCost) (QuantumComputation.Specs.vanillaFindAllCost n m k))) →
+  LE.le (HAdd.hAdd (HDiv.hDiv Real.pi (OfNat.ofNat 8)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))
+    (HMul.hMul (NNRat.cast relCost)
+      (HMul.hMul (HDiv.hDiv Real.pi (OfNat.ofNat 4)) (QuantumComputation.Specs.groverHarmonicSqrtSum k)))) :=
+  _
+
+theorem T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_johnson_asymptotic_rel_cost :
+  forall {m k : Nat},
+  LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) k → (forall (qubits : Nat → Nat)
+    (circ :
+      (forall (n : Nat),
+      OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) (qubits n))) QuantumComputation.Specs.Grover.Var
+        (qubits n) (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) m))) (relCost : NNRat),
+  (forall (n : Nat),
+    LE.le (OfNat.ofNat 1) n → LE.le k (HPow.hPow (OfNat.ofNat 2) n) → (forall (S :
+        Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    Membership.mem (QuantumComputation.Specs.groverTargetSets n k) S → Triple Top.top
+      (QProg.qSeq QProg.qSet
+        (OracleDynamicCircuit.compile QProg.qAssign (QuantumComputation.Specs.groverParallelMarkingOracle m S)
+          (circ n)))
+      (fun (σ : Store QuantumComputation.Specs.Grover.Var) =>
+      Operator.Observable.ofProp
+        (Eq (QuantumComputation.Specs.decodeTargets n k (σ QuantumComputation.Specs.Grover.Var.res)) S)))) →
+  Exists
+      (fun (n₀ : Nat) =>
+      forall (n : Nat),
+      GE.ge n n₀ → LE.le k (HPow.hPow (OfNat.ofNat 2) n) → QuantumComputation.Specs.AvgOracleCostBound k
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        ResourceCounting.CostModel.ofEmbeddedOracle (QuantumComputation.Specs.groverParallelMarkingOracle m S))
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        QProg.qSeq QProg.qSet
+          (OracleDynamicCircuit.compile QProg.qAssign (QuantumComputation.Specs.groverParallelMarkingOracle m S)
+            (circ n))) (HMul.hMul (NNRat.cast relCost) (QuantumComputation.Specs.vanillaFindAllCost n m k))) →
+  LE.le (HDiv.hDiv (OfNat.ofNat 2) (HMul.hMul Real.pi (Real.sqrt (Nat.cast m)))) (NNRat.cast relCost)) :=
+  _
+
+theorem T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_fiber (qubits : Nat → Nat)
+  (circ :
+    (forall (n : Nat),
+    OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) (qubits n))) QuantumComputation.Specs.Grover.Var
+      (qubits n) (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) (OfNat.ofNat 1024)))) (relCost : NNRat)
+  (hcor :
+    (forall (n : Nat),
+    LE.le (OfNat.ofNat 1) n → LE.le (OfNat.ofNat 512) (HPow.hPow (OfNat.ofNat 2) n) → (forall (S :
+        Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    Membership.mem (QuantumComputation.Specs.groverTargetSets n (OfNat.ofNat 512)) S → Triple Top.top
+      (QProg.qSeq QProg.qSet
+        (OracleDynamicCircuit.compile QProg.qAssign
+          (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S) (circ n)))
+      (fun (σ : Store QuantumComputation.Specs.Grover.Var) =>
+      Operator.Observable.ofProp
+        (Eq (QuantumComputation.Specs.decodeTargets n (OfNat.ofNat 512) (σ QuantumComputation.Specs.Grover.Var.res))
+          S)))))
+  (hcost :
+    Exists
+      (fun (n₀ : Nat) =>
+      forall (n : Nat),
+      GE.ge n n₀ → LE.le (OfNat.ofNat 512) (HPow.hPow (OfNat.ofNat 2) n) →
+      QuantumComputation.Specs.AvgOracleCostBound (OfNat.ofNat 512)
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        ResourceCounting.CostModel.ofEmbeddedOracle
+          (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S))
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        QProg.qSeq QProg.qSet
+          (OracleDynamicCircuit.compile QProg.qAssign
+            (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S) (circ n)))
+        (HMul.hMul (NNRat.cast relCost)
+          (QuantumComputation.Specs.vanillaFindAllCost n (OfNat.ofNat 1024) (OfNat.ofNat 512))))) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 1867580) (OfNat.ofNat 100000000)) (NNRat.cast relCost) :=
+  _
+
+theorem T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_rel_cost_bridge (qubits : Nat → Nat)
+  (circ :
+    (forall (n : Nat),
+    OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) (qubits n))) QuantumComputation.Specs.Grover.Var
+      (qubits n) (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) (OfNat.ofNat 1024)))) (relCost : NNRat)
+  (hcor :
+    (forall (n : Nat),
+    LE.le (OfNat.ofNat 1) n → LE.le (OfNat.ofNat 512) (HPow.hPow (OfNat.ofNat 2) n) → (forall (S :
+        Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    Membership.mem (QuantumComputation.Specs.groverTargetSets n (OfNat.ofNat 512)) S → Triple Top.top
+      (QProg.qSeq QProg.qSet
+        (OracleDynamicCircuit.compile QProg.qAssign
+          (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S) (circ n)))
+      (fun (σ : Store QuantumComputation.Specs.Grover.Var) =>
+      Operator.Observable.ofProp
+        (Eq (QuantumComputation.Specs.decodeTargets n (OfNat.ofNat 512) (σ QuantumComputation.Specs.Grover.Var.res))
+          S)))))
+  (hcost :
+    Exists
+      (fun (n₀ : Nat) =>
+      forall (n : Nat),
+      GE.ge n n₀ → LE.le (OfNat.ofNat 512) (HPow.hPow (OfNat.ofNat 2) n) →
+      QuantumComputation.Specs.AvgOracleCostBound (OfNat.ofNat 512)
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        ResourceCounting.CostModel.ofEmbeddedOracle
+          (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S))
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        QProg.qSeq QProg.qSet
+          (OracleDynamicCircuit.compile QProg.qAssign
+            (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S) (circ n)))
+        (HMul.hMul (NNRat.cast relCost)
+          (QuantumComputation.Specs.vanillaFindAllCost n (OfNat.ofNat 1024) (OfNat.ofNat 512))))) :
+  And (LE.le (HDiv.hDiv (OfNat.ofNat 1989436) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 8))) (NNRat.cast relCost))
+    (LE.le
+      (HDiv.hDiv (HDiv.hDiv (OfNat.ofNat 69576278321986768) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 18)))
+        (NNRat.cast relCost)) (HDiv.hDiv (OfNat.ofNat 34973) (OfNat.ofNat 10000))) :=
+  _
+
+theorem T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_lower (qubits : Nat → Nat)
+  (circ :
+    (forall (n : Nat),
+    OracleDynamicCircuit (Operator.Unitary (HPow.hPow (OfNat.ofNat 2) (qubits n))) QuantumComputation.Specs.Grover.Var
+      (qubits n) (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) (OfNat.ofNat 1024)))) (relCost : NNRat)
+  (hcor :
+    (forall (n : Nat),
+    LE.le (OfNat.ofNat 1) n → LE.le (OfNat.ofNat 512) (HPow.hPow (OfNat.ofNat 2) n) → (forall (S :
+        Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))),
+    Membership.mem (QuantumComputation.Specs.groverTargetSets n (OfNat.ofNat 512)) S → Triple Top.top
+      (QProg.qSeq QProg.qSet
+        (OracleDynamicCircuit.compile QProg.qAssign
+          (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S) (circ n)))
+      (fun (σ : Store QuantumComputation.Specs.Grover.Var) =>
+      Operator.Observable.ofProp
+        (Eq (QuantumComputation.Specs.decodeTargets n (OfNat.ofNat 512) (σ QuantumComputation.Specs.Grover.Var.res))
+          S)))))
+  (hcost :
+    Exists
+      (fun (n₀ : Nat) =>
+      forall (n : Nat),
+      GE.ge n n₀ → LE.le (OfNat.ofNat 512) (HPow.hPow (OfNat.ofNat 2) n) →
+      QuantumComputation.Specs.AvgOracleCostBound (OfNat.ofNat 512)
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        ResourceCounting.CostModel.ofEmbeddedOracle
+          (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S))
+        (fun (S : Finset (Fin (HPow.hPow (OfNat.ofNat 2) n))) =>
+        QProg.qSeq QProg.qSet
+          (OracleDynamicCircuit.compile QProg.qAssign
+            (QuantumComputation.Specs.groverParallelMarkingOracle (OfNat.ofNat 1024) S) (circ n)))
+        (HMul.hMul (NNRat.cast relCost)
+          (QuantumComputation.Specs.vanillaFindAllCost n (OfNat.ofNat 1024) (OfNat.ofNat 512))))) :
+  LE.le (HDiv.hDiv (OfNat.ofNat 1989436) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 8))) (NNRat.cast relCost) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 48266 declarations with no errors

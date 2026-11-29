@@ -1,0 +1,23 @@
+{
+  "title": "Parallel Adversary Lower Bounds and Lean 4 Spec Bridge for GroverFindAll (Preliminary Research Artifact v0.1.0)",
+  "version": "0.1.0",
+  "publication_date": "2026-11-29",
+  "upload_type": "software",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Kadlec, Robert",
+      "affiliation": "Masaryk University, Brno, Czech Republic",
+      "orcid": "0009-0003-9245-8130"
+    }
+  ],
+  "description": "Purely AI-generated research directed and supervised by Robert Kadlec (Masaryk University, Brno, Czech Republic; ORCID 0009-0003-9245-8130). Preliminary research artifact v0.1.0 (companion to Paper 1 Concept DOI 10.5281/zenodo.24545552) containing Lean 4.35.0 five-checker verified FindAllRelCostBridge.lean (6/6 targets, zero sorry), 256-bit Bose-Mesner parallel Johnson adversary analysis (<= 2.648627x over GR0 at cell (1024, 512)), and cross-model audit notes.",
+  "keywords": [
+    "quantum algorithms",
+    "Grover search",
+    "adversary method",
+    "Johnson scheme",
+    "Lean 4",
+    "formal verification"
+  ]
+}

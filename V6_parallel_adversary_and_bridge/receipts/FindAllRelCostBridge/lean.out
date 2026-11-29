@@ -1,0 +1,16 @@
+'T2QuantumExt.FindAllRelCostBridge.program_eq_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_fiber_asymptotic_rel_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_johnson_asymptotic_rel_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_fiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_rel_cost_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'T2QuantumExt.FindAllRelCostBridge.frozen_groverFindAll_cell_1024_512_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
