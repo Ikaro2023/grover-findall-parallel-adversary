@@ -11,3 +11,9 @@
 
 ## License
 Apache License, Version 2.0 (see `LICENSE`).
+
+
+## Permanent Zenodo Archive
+
+- **Zenodo Record (v0.1.0):** [https://zenodo.org/records/24646395](https://zenodo.org/records/24646395) (Version DOI: `10.5281/zenodo.24646395`)
+- **Concept DOI (All versions):** `https://doi.org/10.5281/zenodo.24646394`
